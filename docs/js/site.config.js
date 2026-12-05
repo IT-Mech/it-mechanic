@@ -69,7 +69,7 @@ window.SITE = {
   reasons: [
     {
       title: "Proud to support small business",
-      text: "Small business is who we work with. The IT Mechanic is locally owned and based in Christchurch."
+      text: "Small business is who we work with, right across New Zealand. The IT Mechanic is locally owned and headquartered in Christchurch."
     },
     {
       title: "Speak to Anton",
