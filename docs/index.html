@@ -3,12 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IT Mechanic | Managed services in Christchurch</title>
-  <meta name="description" content="IT Mechanic provides managed services for small business in Christchurch. Locally owned IT support for devices, networks, and accounts. Call 021 152 9543.">
+  <title>IT Mechanic | Managed services for NZ small business</title>
+  <meta name="description" content="Managed services and IT support for small business across New Zealand. Headquartered in Christchurch. Devices, networks and accounts. Call 021 152 9543.">
   <link rel="canonical" href="https://itmech.nz/">
-  <meta property="og:title" content="IT Mechanic | Managed services in Christchurch">
-  <meta property="og:description" content="Proud to support small business. Managed services and IT support in Christchurch.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IT Mechanic">
+  <meta property="og:locale" content="en_NZ">
+  <meta property="og:url" content="https://itmech.nz/">
+  <meta property="og:title" content="IT Mechanic | Managed services for NZ small business">
+  <meta property="og:description" content="Proud to support small business. Managed services and IT support across New Zealand.">
   <meta property="og:image" content="https://itmech.nz/img/logo-on-black.png">
+  <meta property="og:image:width" content="375">
+  <meta property="og:image:height" content="250">
+  <meta property="og:image:alt" content="IT Mechanic logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="IT Mechanic | Managed services for NZ small business">
+  <meta name="twitter:description" content="Proud to support small business. Managed services and IT support across New Zealand.">
+  <meta name="twitter:image" content="https://itmech.nz/img/logo-on-black.png">
   <meta name="theme-color" content="#0c0b09">
   <link rel="icon" href="img/logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,17 +30,25 @@
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": "https://itmech.nz/#business",
     "name": "IT Mechanic",
     "legalName": "IT Mech",
+    "description": "Managed IT services and IT support for small and medium businesses. Headquartered in Christchurch, supporting businesses across New Zealand.",
+    "url": "https://itmech.nz/",
+    "logo": "https://itmech.nz/img/logo.png",
+    "image": "https://itmech.nz/img/logo-on-black.png",
     "telephone": "+64211529543",
-    "areaServed": "Christchurch",
+    "areaServed": [
+      { "@type": "Country", "name": "New Zealand" },
+      { "@type": "City", "name": "Christchurch" },
+      { "@type": "AdministrativeArea", "name": "Canterbury" }
+    ],
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Christchurch",
       "addressRegion": "Canterbury",
       "addressCountry": "NZ"
-    },
-    "url": "https://itmech.nz/"
+    }
   }
   </script>
 </head>
@@ -37,11 +56,20 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top">
+      <a class="brand" href="/">
         <img class="brand-logo" src="img/logo.png" alt="IT Mechanic">
       </a>
-      <nav class="nav" aria-label="Page">
-        <a href="#support">Services</a>
+      <nav class="nav" aria-label="Main">
+        <details class="nav-menu">
+          <summary>Services</summary>
+          <div class="nav-menu-list">
+            <a href="/managed-it-support/">Managed IT support</a>
+            <a href="/microsoft-365-support/">Microsoft 365 support</a>
+            <a href="/cybersecurity-and-backups/">Cybersecurity and backups</a>
+            <a href="/networking-and-wifi/">Networking and Wi-Fi</a>
+            <a href="/hardware-procurement/">Hardware procurement</a>
+          </div>
+        </details>
         <a href="#why">Why us</a>
         <a href="#visit">Hours</a>
         <a href="#contact">Contact</a>
@@ -54,7 +82,7 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow" data-field="city">Christchurch</p>
+          <p class="eyebrow">Across New Zealand</p>
           <h1>Managed services</h1>
           <p class="lede">IT support for the devices, networks, and accounts a small business relies on. Call <span data-field="contact">Anton</span> and we can work out the best way to help.</p>
           <div class="hero-actions">
@@ -91,7 +119,38 @@
           <h2>What we look after</h2>
           <p>Managed services for a small business, so the systems you rely on stay looked after.</p>
         </div>
-        <div class="cards" data-list="services"></div>
+        <div class="cards">
+          <a class="card card-link" href="/managed-it-support/">
+            <p class="card-num">01</p>
+            <h3>Managed IT support</h3>
+            <p>Ongoing support for the computers, networks, and accounts your business depends on, so they stay looked after and you can keep working.</p>
+            <span class="card-more">Managed IT support &rarr;</span>
+          </a>
+          <a class="card card-link" href="/microsoft-365-support/">
+            <p class="card-num">02</p>
+            <h3>Microsoft 365 support</h3>
+            <p>Email, Teams, SharePoint, OneDrive, and licensing looked after for your business.</p>
+            <span class="card-more">Microsoft 365 support &rarr;</span>
+          </a>
+          <a class="card card-link" href="/cybersecurity-and-backups/">
+            <p class="card-num">03</p>
+            <h3>Cybersecurity and backups</h3>
+            <p>A practical look at whether your devices, networks, and accounts are properly secure, and whether your data is backed up. A breach can be costly for a business of any size.</p>
+            <span class="card-more">Cybersecurity and backups &rarr;</span>
+          </a>
+          <a class="card card-link" href="/networking-and-wifi/">
+            <p class="card-num">04</p>
+            <h3>Networking and Wi-Fi</h3>
+            <p>Office networks and Wi-Fi that are set up properly and looked after.</p>
+            <span class="card-more">Networking and Wi-Fi &rarr;</span>
+          </a>
+          <a class="card card-link" href="/hardware-procurement/">
+            <p class="card-num">05</p>
+            <h3>Hardware procurement</h3>
+            <p>Help choosing, buying, and setting up computers and other hardware for a small business.</p>
+            <span class="card-more">Hardware procurement &rarr;</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -99,7 +158,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Why call us</h2>
-          <p>Locally owned support in Christchurch. Phone and describe what you need.</p>
+          <p>Locally owned support for businesses across New Zealand. Phone and describe what you need.</p>
         </div>
         <div class="reasons" data-list="reasons"></div>
       </div>
@@ -116,7 +175,7 @@
           <h2>Location</h2>
           <p class="address" data-field="city-line">Christchurch, Canterbury, New Zealand</p>
           <p class="address" data-block="street" hidden><span data-field="street"></span></p>
-          <p class="fine">Based in Christchurch. Phone to arrange support.</p>
+          <p class="fine">Headquartered in Christchurch, supporting businesses right across New Zealand. Phone to arrange support.</p>
           <p><a data-field="map" hidden href="">Map</a></p>
         </article>
       </div>
@@ -127,7 +186,7 @@
         <article class="panel">
           <h2>Call <span data-field="contact">Anton</span></h2>
           <a class="contact-phone" data-field="phone-link" href="tel:+64211529543">021 152 9543</a>
-          <p class="fine">For a consultation, phone and we can work out the best way to support what you need.</p>
+          <p class="fine">Headquartered in Christchurch, supporting businesses right across New Zealand. Phone and we can work out the best way to support what you need.</p>
           <p data-block="email" hidden><a href=""></a></p>
         </article>
         <article class="panel">
@@ -142,16 +201,26 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <img class="footer-logo" src="img/logo.png" alt="">
-      <p class="footer-name" data-field="name">IT Mechanic</p>
+      <div>
+        <img class="footer-logo" src="img/logo.png" alt="">
+        <p class="footer-name" data-field="name">IT Mechanic</p>
+      </div>
       <p><span data-field="legal">IT Mech</span><br><span data-field="city-line">Christchurch, Canterbury, New Zealand</span></p>
       <p><a data-field="phone-link" href="tel:+64211529543">021 152 9543</a></p>
+      <nav class="footer-links" aria-label="Services">
+        <span class="footer-label">Services</span>
+        <a href="/managed-it-support/">Managed IT support</a>
+        <a href="/microsoft-365-support/">Microsoft 365 support</a>
+        <a href="/cybersecurity-and-backups/">Cybersecurity and backups</a>
+        <a href="/networking-and-wifi/">Networking and Wi-Fi</a>
+        <a href="/hardware-procurement/">Hardware procurement</a>
+      </nav>
     </div>
   </footer>
 
   <noscript>
     <div class="wrap" style="padding:1rem 0 2rem">
-      <p>IT Mech, Christchurch. Managed services for small business, including hardware procurement. Proud to support small business. Call Anton on <a href="tel:+64211529543">021 152 9543</a>. Hours by arrangement.</p>
+      <p>IT Mech. Managed services for small business across New Zealand, including hardware procurement. Proud to support small business. Call Anton on <a href="tel:+64211529543">021 152 9543</a>. Hours by arrangement.</p>
     </div>
   </noscript>
 
