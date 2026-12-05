@@ -10,18 +10,6 @@
   var phoneHref = site.phoneTel ? "tel:" + site.phoneTel : "";
   var mailHref = site.email ? "mailto:" + site.email : "";
 
-  document.title = site.name + " | Managed services in " + site.city;
-
-  var description = document.querySelector('meta[name="description"]');
-  if (description) {
-    description.setAttribute(
-      "content",
-      site.name + " provides managed services for small business in " + site.city +
-      ". Locally owned IT support for devices, networks, and accounts. Call " +
-      site.phoneDisplay + "."
-    );
-  }
-
   setText("[data-field='name']", site.name);
   setText("[data-field='legal']", site.legalName);
   setText("[data-field='city']", site.city);
@@ -71,7 +59,7 @@
   renderCards(document.querySelector("[data-list='services']"), site.services);
   renderCards(document.querySelector("[data-list='reasons']"), site.reasons);
   renderHours();
-  writeJsonLd();
+  closeMenuOnOutsideInteraction();
 
   function renderCards(list, items) {
     if (!list || !items) return;
@@ -175,26 +163,15 @@
     return found ? found.value : "";
   }
 
-  function writeJsonLd() {
-    var data = {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      name: site.name,
-      legalName: site.legalName,
-      telephone: site.phoneTel,
-      areaServed: site.city,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: site.city,
-        addressRegion: site.region,
-        addressCountry: "NZ"
-      },
-      url: "https://itmech.nz/"
-    };
-    if (site.email) data.email = site.email;
-    if (hasStreet) data.address.streetAddress = streetLine;
-    var node = document.getElementById("site-jsonld");
-    if (node) node.textContent = JSON.stringify(data);
+  function closeMenuOnOutsideInteraction() {
+    var menu = document.querySelector(".nav-menu");
+    if (!menu) return;
+    document.addEventListener("click", function (event) {
+      if (!menu.contains(event.target)) menu.removeAttribute("open");
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") menu.removeAttribute("open");
+    });
   }
 
   function setText(selector, value) {
