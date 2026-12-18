@@ -98,6 +98,37 @@ a { color: inherit; }
   border-bottom: 1px solid var(--line);
 }
 
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 14px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.32), transparent);
+  opacity: 0;
+}
+
+html.motion-on .site-header::after {
+  transition: opacity 0.35s ease;
+}
+
+html.motion-on .site-header.is-scrolled::after {
+  opacity: 1;
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 6;
+  pointer-events: none;
+}
+
 .header-inner {
   display: flex;
   align-items: center;
@@ -229,6 +260,12 @@ h1 {
   border-radius: 999px;
   text-decoration: none;
   font-weight: 700;
+}
+
+.btn,
+.call,
+.card-link {
+  scale: 1;
 }
 
 .btn-solid { background: var(--gold); color: var(--ink-on-gold); }
@@ -639,6 +676,65 @@ h2 {
   }
 }
 
+/* Reveal targets stay visible unless the head script has set .motion.
+   That script does not run for reduced motion, or when JS is off, and it
+   removes .motion if /js/motion.js never starts. Keep this list in sync
+   with REVEAL in src/motion.js. Opacity only: transform would not change
+   layout, but a leftover translate would jump if the class is removed. */
+html.motion :is(
+  .hero .eyebrow,
+  .page-hero .eyebrow,
+  .page-hero .crumbs,
+  .hero .lede,
+  .page-hero .lede,
+  .hero-actions,
+  .ticket,
+  .pride,
+  .section-head,
+  .cards .card,
+  .reasons .card,
+  .visit-grid .panel,
+  .contact-grid .panel,
+  .cta .panel,
+  .prose h2,
+  .prose h3,
+  .prose p,
+  .prose li
+) {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+
+  .scroll-progress { display: none; }
+
+  .site-header::after {
+    transition: none;
+    opacity: 0;
+  }
+
+  html.motion :is(
+    .hero .eyebrow,
+    .page-hero .eyebrow,
+    .page-hero .crumbs,
+    .hero .lede,
+    .page-hero .lede,
+    .hero-actions,
+    .ticket,
+    .pride,
+    .section-head,
+    .cards .card,
+    .reasons .card,
+    .visit-grid .panel,
+    .contact-grid .panel,
+    .cta .panel,
+    .prose h2,
+    .prose h3,
+    .prose p,
+    .prose li
+  ) {
+    opacity: 1 !important;
+    translate: none !important;
+  }
 }

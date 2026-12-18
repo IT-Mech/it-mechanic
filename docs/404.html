@@ -19,6 +19,20 @@
   <link rel="icon" href="/img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    (function () {
+      try {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        document.documentElement.classList.add("motion");
+        window.setTimeout(function () {
+          if (!document.documentElement.classList.contains("motion-on")) {
+            document.documentElement.classList.remove("motion");
+          }
+        }, 2500);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" src="/js/motion.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
