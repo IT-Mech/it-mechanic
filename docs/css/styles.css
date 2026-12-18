@@ -1,3 +1,42 @@
+/* Metric-matched Arial fallbacks, so font-display:swap does not move the layout.
+   Oswald is used for uppercase headings, so its fallback is matched to uppercase
+   width. Liberation Sans is Arial-metric compatible. */
+@font-face {
+  font-family: "Oswald Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 75.63%;
+  ascent-override: 90.23%;
+  descent-override: 21.86%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 93.76%;
+  ascent-override: 96.01%;
+  descent-override: 37.51%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/oswald-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/source-sans-3-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --paper: #0c0b09;
   --paper-2: #161410;
@@ -8,8 +47,8 @@
   --gold-deep: #c6a24b;
   --ink-on-gold: #1a1408;
   --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-  --display: "Oswald", "Arial Narrow", sans-serif;
-  --sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --display: "Oswald", "Oswald Fallback", sans-serif;
+  --sans: "Source Sans 3", "Source Sans 3 Fallback", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -24,7 +63,9 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: 1.0625rem;
+  font-weight: 400;
   line-height: 1.55;
+  font-synthesis: none;
 }
 
 img, svg { display: block; max-width: 100%; }
@@ -73,6 +114,7 @@ a { color: inherit; }
 .brand-logo {
   height: 4.6rem;
   width: auto;
+  aspect-ratio: 375 / 250;
 }
 
 .hero-mark {
@@ -84,11 +126,13 @@ a { color: inherit; }
 .hero-logo {
   width: min(280px, 78%);
   height: auto;
+  aspect-ratio: 375 / 250;
 }
 
 .footer-logo {
   width: 9.5rem;
   height: auto;
+  aspect-ratio: 375 / 250;
   margin-bottom: 0.4rem;
 }
 
@@ -109,6 +153,7 @@ a { color: inherit; }
 
 .call {
   margin-left: auto;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -152,6 +197,13 @@ h1 {
   line-height: 0.95;
   letter-spacing: 0.01em;
   text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hero h1 {
+  max-width: 12em;
+  font-size: clamp(2.45rem, 7.4vw, 4.15rem);
+  line-height: 0.98;
 }
 
 .lede {
@@ -209,6 +261,7 @@ h1 {
   display: block;
   margin-top: 0.35rem;
   font-family: var(--display);
+  font-weight: 500;
   font-size: clamp(1.8rem, 5vw, 2.4rem);
   letter-spacing: 0.02em;
   text-decoration: none;
@@ -243,7 +296,7 @@ h1 {
   color: #1d4a32;
 }
 
-section { padding: 3.2rem 0; }
+section, .block { padding: 3.2rem 0; }
 
 .section-head {
   max-width: 38rem;
@@ -258,6 +311,7 @@ h2 {
   letter-spacing: 0.02em;
   line-height: 1.05;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .section-head p {
@@ -370,6 +424,7 @@ h2 {
   display: inline-block;
   margin-top: 0.4rem;
   font-family: var(--display);
+  font-weight: 500;
   font-size: clamp(2rem, 6vw, 3rem);
   letter-spacing: 0.02em;
   text-decoration: none;
@@ -395,9 +450,15 @@ h2 {
 .footer-name {
   margin: 0;
   font-family: var(--display);
+  font-weight: 500;
   font-size: 1.5rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.fine a,
+.section-head a {
+  color: var(--gold);
 }
 
 .site-footer p { margin: 0; color: var(--ink-soft); }
@@ -478,7 +539,7 @@ h2 {
 .page-hero { padding: 2.5rem 0 1.5rem; }
 
 .page-hero h1 {
-  max-width: 46rem;
+  max-width: 16em;
   font-size: clamp(2.1rem, 6vw, 3.4rem);
   line-height: 1.02;
 }
@@ -536,6 +597,26 @@ h2 {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+@media (max-width: 719px) {
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions .btn,
+  .hero-actions .call {
+    width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand-logo { height: 3.5rem; }
+  .call {
+    padding-inline: 0.7rem;
+    font-size: 0.92rem;
+  }
 }
 
 @media (min-width: 720px) {
