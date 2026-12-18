@@ -7,8 +7,13 @@
     It is not shown here. Put a public street in `street` only if
     customers should visit that address.
   - No email is listed on the register. Leave `email` empty until you have one.
+    Do not invent an address. When you add one, the contact block links it
+    with mailto:.
   - Hours are not published. Leave `publishHours` false until you choose them.
     Do not copy hours from the Napier business of a similar name.
+  - No analytics container is configured. Do not paste a placeholder GA4 or
+    GTM ID into the pages. Phone and email clicks are marked with
+    data-contact so a real container can track them later.
 */
 
 window.SITE = {

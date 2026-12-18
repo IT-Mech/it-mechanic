@@ -20,6 +20,7 @@
 
   document.querySelectorAll("[data-field='phone-link']").forEach(function (node) {
     if (phoneHref) node.setAttribute("href", phoneHref);
+    node.setAttribute("data-contact", "phone");
     var label = node.getAttribute("data-label");
     node.textContent = label ? label + " " + site.phoneDisplay : site.phoneDisplay;
   });
@@ -32,6 +33,10 @@
       if (emailLink) {
         emailLink.href = mailHref;
         emailLink.textContent = site.email;
+        emailLink.setAttribute("data-contact", "email");
+        if (!emailLink.getAttribute("data-contact-placement")) {
+          emailLink.setAttribute("data-contact-placement", "contact");
+        }
       }
     } else {
       emailRow.hidden = true;
