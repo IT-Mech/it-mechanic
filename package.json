@@ -1,0 +1,12 @@
+{
+  "name": "it-mechanic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:motion": "node scripts/build-motion.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "motion": "^15.0.3"
+  }
+}
