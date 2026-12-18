@@ -22,7 +22,9 @@
     if (phoneHref) node.setAttribute("href", phoneHref);
     node.setAttribute("data-contact", "phone");
     var label = node.getAttribute("data-label");
+    var icon = node.querySelector(".phone-icon");
     node.textContent = label ? label + " " + site.phoneDisplay : site.phoneDisplay;
+    if (icon) node.prepend(icon);
   });
 
   var emailRow = document.querySelector("[data-block='email']");
