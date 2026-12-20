@@ -67,6 +67,9 @@
   renderCards(document.querySelector("[data-list='reasons']"), site.reasons);
   renderHours();
   closeMenuOnOutsideInteraction();
+  setupAnalytics(site.analyticsId);
+  trackPhoneClicks();
+  setupReviewForm(site);
 
   function renderCards(list, items) {
     if (!list || !items) return;
@@ -185,5 +188,203 @@
     document.querySelectorAll(selector).forEach(function (node) {
       node.textContent = value || "";
     });
+  }
+
+  function analyticsKind(id) {
+    var value = String(id || "").trim();
+    if (/^GTM-[A-Z0-9]+$/i.test(value)) return { kind: "gtm", id: value };
+    if (/^G-[A-Z0-9]+$/i.test(value)) return { kind: "ga4", id: value };
+    return null;
+  }
+
+  function setupAnalytics(id) {
+    var config = analyticsKind(id);
+    if (!config) return;
+
+    window.dataLayer = window.dataLayer || [];
+
+    if (config.kind === "gtm") {
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      var gtm = document.createElement("script");
+      gtm.async = true;
+      gtm.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(config.id);
+      document.head.appendChild(gtm);
+      return;
+    }
+
+    window.gtag = window.gtag || function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", config.id);
+    var ga = document.createElement("script");
+    ga.async = true;
+    ga.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(config.id);
+    document.head.appendChild(ga);
+  }
+
+  function trackEvent(name, params) {
+    var payload = params || {};
+    var config = analyticsKind(site.analyticsId);
+    if (!config) return;
+    if (config.kind === "ga4" && typeof window.gtag === "function") {
+      window.gtag("event", name, payload);
+      return;
+    }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: name }, payload));
+  }
+
+  function trackPhoneClicks() {
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest && event.target.closest('a[href^="tel:"]');
+      if (!link) return;
+      trackEvent("phone_click", {
+        event_category: "contact",
+        event_label: link.getAttribute("data-contact-placement") || "phone",
+        transport_type: "beacon"
+      });
+    });
+  }
+
+  function setupReviewForm(site) {
+    var form = document.getElementById("security-review-form");
+    if (!form) return;
+
+    var errorBox = document.getElementById("form-error");
+    var confirmBox = document.getElementById("form-confirm");
+    var submitButton = form.querySelector('[type="submit"]');
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (form.company_website && form.company_website.value) return;
+
+      var problem = validateReviewForm(form);
+      if (problem) {
+        showFormError(errorBox, problem);
+        return;
+      }
+
+      showFormError(errorBox, "");
+      var payload = reviewFormPayload(form);
+      var endpoint = String(site.formEndpoint || "").trim();
+
+      if (!endpoint) {
+        showReviewConfirmation(form, confirmBox, site, false);
+        return;
+      }
+
+      if (submitButton) submitButton.disabled = true;
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
+      }).then(function (response) {
+        if (!response.ok) throw new Error("Form endpoint returned " + response.status);
+        showReviewConfirmation(form, confirmBox, site, true);
+        trackEvent("generate_lead", {
+          event_category: "form",
+          event_label: "security_review",
+          form_destination: "endpoint"
+        });
+      }).catch(function () {
+        if (submitButton) submitButton.disabled = false;
+        showFormError(
+          errorBox,
+          "The form could not be sent just now. Please call " + (site.phoneDisplay || "021 152 9543") + "."
+        );
+      });
+    });
+  }
+
+  function validateReviewForm(form) {
+    var required = [
+      ["fullName", "Please enter your full name."],
+      ["businessName", "Please enter the business name."],
+      ["workEmail", "Please enter a work email."],
+      ["phone", "Please enter a phone number."],
+      ["staffCount", "Please choose a staff or device count."],
+      ["microsoft365", "Please say whether you use Microsoft 365."],
+      ["location", "Please enter your location or region in New Zealand."],
+      ["lookingFor", "Please choose what you are looking for."]
+    ];
+
+    for (var i = 0; i < required.length; i += 1) {
+      var field = form.elements[required[i][0]];
+      var value = field && "value" in field ? String(field.value || "").trim() : "";
+      if (field && field.type !== "radio" && !value) return required[i][1];
+      if (required[i][0] === "lookingFor") {
+        var chosen = form.querySelector('input[name="lookingFor"]:checked');
+        if (!chosen) return required[i][1];
+      }
+    }
+
+    var email = String(form.workEmail.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return "Please enter a valid work email.";
+    }
+
+    var phone = String(form.phone.value || "").replace(/[^\d+]/g, "");
+    if (phone.replace(/\D/g, "").length < 8) {
+      return "Please enter a valid phone number.";
+    }
+
+    return "";
+  }
+
+  function reviewFormPayload(form) {
+    var lookingFor = form.querySelector('input[name="lookingFor"]:checked');
+    return {
+      fullName: form.fullName.value.trim(),
+      businessName: form.businessName.value.trim(),
+      workEmail: form.workEmail.value.trim(),
+      phone: form.phone.value.trim(),
+      staffCount: form.staffCount.value,
+      microsoft365: form.microsoft365.value,
+      location: form.location.value.trim(),
+      lookingFor: lookingFor ? lookingFor.value : "",
+      notes: form.notes.value.trim(),
+      page: window.location.href,
+      submittedAt: new Date().toISOString()
+    };
+  }
+
+  function showFormError(errorBox, message) {
+    if (!errorBox) return;
+    if (!message) {
+      errorBox.hidden = true;
+      errorBox.textContent = "";
+      return;
+    }
+    errorBox.hidden = false;
+    errorBox.textContent = message;
+    errorBox.focus();
+  }
+
+  function showReviewConfirmation(form, confirmBox, site, sent) {
+    form.hidden = true;
+    if (!confirmBox) return;
+    confirmBox.hidden = false;
+    if (!sent) {
+      var heading = confirmBox.querySelector("h3");
+      var copy = confirmBox.querySelector("p");
+      if (heading) heading.textContent = "Thanks for the details";
+      if (copy) {
+        copy.textContent = "";
+        copy.appendChild(document.createTextNode("Online submissions are not connected yet. Please call Anton on "));
+        var link = document.createElement("a");
+        link.href = "tel:" + (site.phoneTel || "+64211529543");
+        link.setAttribute("data-contact", "phone");
+        link.setAttribute("data-contact-placement", "confirm");
+        link.textContent = site.phoneDisplay || "021 152 9543";
+        copy.appendChild(link);
+        copy.appendChild(document.createTextNode(" and we will take it from there."));
+      }
+    }
+    confirmBox.focus();
   }
 })();
