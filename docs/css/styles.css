@@ -279,6 +279,16 @@ html.motion-on .hero-logo {
 
 .mask-reveal:focus-within { overflow: visible; }
 
+/* The live dot and its pulse ring paint outside the eyebrow box.
+   Pad the mask so overflow:hidden cannot clip them, then cancel the
+   padding with margin so the eyebrow stays aligned with the heading.
+   Leave the bottom edge tight: the slide-up reveal still clips there,
+   and the eyebrow's own margin already leaves room under the pulse. */
+.mask-reveal:has(> .eyebrow) {
+  padding: 0.9rem 0.4rem 0 0.9rem;
+  margin: -0.9rem -0.4rem 0 -0.9rem;
+}
+
 .eyebrow {
   margin: 0 0 0.8rem;
   color: var(--gold);
