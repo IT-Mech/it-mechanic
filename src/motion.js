@@ -27,6 +27,7 @@ var REVEAL = [
   ".hero-actions",
   ".ticket",
   ".pride",
+  ".consult-panel",
   ".section-head",
   ".cards .card",
   ".reasons .card",
@@ -43,6 +44,7 @@ var MASKS = ".mask-reveal > :is(.eyebrow, .crumbs, .lede)";
 
 var SCROLL = [
   ".pride",
+  ".consult-panel",
   ".section-head",
   ".cards .card",
   ".reasons .card",
@@ -87,7 +89,7 @@ function showEverything() {
   } catch (err) { /* Older browsers without getAnimations. */ }
   var clear = function () {
     document.querySelectorAll(REVEAL).forEach(clearInlineMotion);
-    document.querySelectorAll(".hero-logo, .hero-glow, .section-head h2, .prose h2, .card-link").forEach(function (el) {
+    document.querySelectorAll(".hero-logo, .hero-glow, .section-head h2, .prose h2, .consult-copy h2, .card-link").forEach(function (el) {
       el.style.transform = "";
       el.style.removeProperty("--line");
       el.style.removeProperty("--sx");
@@ -355,7 +357,7 @@ function drawLine(heading) {
 }
 
 function bindAccentLines() {
-  document.querySelectorAll(".section-head h2, .prose h2").forEach(function (heading) {
+  document.querySelectorAll(".section-head h2, .prose h2, .consult-copy h2").forEach(function (heading) {
     var seen = false;
     var locked = false;
     scroll(function (progress) {
