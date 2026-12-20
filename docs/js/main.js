@@ -366,6 +366,11 @@
   }
 
   function showReviewConfirmation(form, confirmBox, site, sent) {
+    try {
+      form.getAnimations({ subtree: true }).forEach(function (anim) {
+        anim.cancel();
+      });
+    } catch (err) { /* Older browsers without subtree animation lookup. */ }
     form.hidden = true;
     if (!confirmBox) return;
     confirmBox.hidden = false;

@@ -13,9 +13,9 @@
     Do not copy hours from the Napier business of a similar name.
   - Analytics stay off until a real GA4 or GTM ID is set in `analyticsId`.
     Leave it empty until then. Do not paste a dummy ID such as G-XXXXXXXX.
-    Phone clicks and the security-review form are tracked once a real ID
+    Phone clicks and the consultation form are tracked once a real ID
     is present.
-  - The security-review form posts to `formEndpoint`. Leave it empty until
+  - The consultation form posts to `formEndpoint`. Leave it empty until
     you have a Microsoft Power Automate, Formspree, or other form URL.
 */
 
