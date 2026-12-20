@@ -11,9 +11,12 @@
     with mailto:.
   - Hours are not published. Leave `publishHours` false until you choose them.
     Do not copy hours from the Napier business of a similar name.
-  - No analytics container is configured. Do not paste a placeholder GA4 or
-    GTM ID into the pages. Phone and email clicks are marked with
-    data-contact so a real container can track them later.
+  - Analytics stay off until a real GA4 or GTM ID is set in `analyticsId`.
+    Leave it empty until then. Do not paste a dummy ID such as G-XXXXXXXX.
+    Phone clicks and the security-review form are tracked once a real ID
+    is present.
+  - The security-review form posts to `formEndpoint`. Leave it empty until
+    you have a Microsoft Power Automate, Formspree, or other form URL.
 */
 
 window.SITE = {
@@ -33,6 +36,15 @@ window.SITE = {
   phoneDisplay: "021 152 9543",
   phoneTel: "+64211529543",
   email: "",
+
+  // Paste a real GA4 ID (G-XXXXXXXXXX) or GTM ID (GTM-XXXXXXX).
+  // Leave empty until then. Empty means no analytics scripts load.
+  analyticsId: "",
+
+  // Paste the Microsoft Power Automate, Formspree, or other form POST URL.
+  // Leave empty until then. The form still validates and shows a
+  // confirmation that asks the visitor to call.
+  formEndpoint: "",
 
   // Set publishHours to true after you fill open/close (24-hour "HH:MM").
   // Use null for a closed day.
