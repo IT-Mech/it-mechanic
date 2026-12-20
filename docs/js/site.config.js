@@ -44,7 +44,7 @@ window.SITE = {
   // Paste the Microsoft Power Automate, Formspree, or other form POST URL.
   // Leave empty until then. The form still validates and shows a
   // confirmation that asks the visitor to call.
-  formEndpoint: "",
+  formEndpoint: "https://forms.itmech.nz/",
 
   // Set publishHours to true after you fill open/close (24-hour "HH:MM").
   // Use null for a closed day.
