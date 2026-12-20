@@ -555,6 +555,89 @@ h2 {
 
 .card p:last-child { margin: 0; color: var(--ink-soft); }
 
+.consult-band {
+  padding: 1.15rem 0 1.4rem;
+}
+
+.consult-panel {
+  display: grid;
+  gap: 1.2rem;
+  background:
+    linear-gradient(180deg, rgba(224, 195, 106, 0.12) 0%, rgba(22, 20, 16, 0.98) 46%),
+    var(--paper-2);
+  border: 1px solid var(--gold);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow);
+  padding: 1.3rem 1.2rem 1.35rem;
+}
+
+.consult-copy .eyebrow {
+  margin-bottom: 0.55rem;
+}
+
+.consult-copy h2 {
+  font-size: clamp(1.7rem, 4.4vw, 2.35rem);
+}
+
+.consult-copy h2::after {
+  content: "";
+  display: block;
+  width: 6.75rem;
+  height: 2px;
+  margin-top: 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold) 0%, rgba(224, 195, 106, 0.08) 100%);
+  box-shadow: 0 0 12px rgba(224, 195, 106, 0.35);
+  transform: scaleX(var(--line, 1));
+  transform-origin: left center;
+}
+
+.consult-copy p {
+  margin: 0.7rem 0 0;
+  color: var(--ink-soft);
+}
+
+.consult-side {
+  display: grid;
+  gap: 1.05rem;
+  align-content: start;
+}
+
+.consult-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.consult-points li {
+  position: relative;
+  padding-left: 1.15rem;
+  color: var(--ink-soft);
+}
+
+.consult-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.consult-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#consultation {
+  scroll-margin-top: 6rem;
+}
+
 .pride {
   padding: 1.35rem 0;
   background: linear-gradient(180deg, #f3dc93 0%, #e0c36a 42%, #c6a24b 100%);
@@ -1027,6 +1110,10 @@ h2 {
   .hero-actions .call {
     width: 100%;
   }
+
+  .consult-actions .btn {
+    width: 100%;
+  }
 }
 
 @media (max-width: 390px) {
@@ -1041,6 +1128,13 @@ h2 {
   .nav { display: flex; }
   .call { margin-left: 0; }
   .hero { padding: 4.5rem 0 4rem; }
+  .consult-band { padding: 1.15rem 0 1.45rem; }
+  .consult-panel {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.35rem 1.55rem 1.4rem;
+  }
   .hero-grid {
     grid-template-columns: 1.15fr 0.85fr;
     align-items: center;
@@ -1086,6 +1180,7 @@ html.motion :is(
   .hero-actions,
   .ticket,
   .pride,
+  .consult-panel,
   .section-head,
   .cards .card,
   .reasons .card,
@@ -1118,7 +1213,7 @@ html.motion .ticket {
 
 html.motion .pride { scale: 1; }
 
-html.motion :is(.section-head h2, .prose h2) { --line: 0; }
+html.motion :is(.section-head h2, .prose h2, .consult-copy h2) { --line: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1142,7 +1237,8 @@ html.motion :is(.section-head h2, .prose h2) { --line: 0; }
   }
 
   .section-head h2::after,
-  .prose h2::after { transform: none; }
+  .prose h2::after,
+  .consult-copy h2::after { transform: none; }
 
   html.motion :is(
     .hero .eyebrow,
@@ -1153,6 +1249,7 @@ html.motion :is(.section-head h2, .prose h2) { --line: 0; }
     .hero-actions,
     .ticket,
     .pride,
+    .consult-panel,
     .section-head,
     .cards .card,
     .reasons .card,
