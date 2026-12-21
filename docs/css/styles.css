@@ -955,15 +955,15 @@ h2 {
   color: var(--ink-soft);
 }
 
-.anton-grid {
+.intro-grid {
   grid-template-columns: 1fr;
 }
 
-.anton-grid .panel {
+.intro-grid .panel {
   padding: 1.45rem 1.35rem 1.55rem;
 }
 
-.anton-grid .panel h2::after {
+.intro-grid .panel h2::after {
   content: "";
   display: block;
   width: 6.75rem;
@@ -1081,7 +1081,7 @@ h2 {
 
 #covers,
 #why,
-#anton,
+#direct,
 #review-form {
   scroll-margin-top: 6rem;
 }
@@ -1147,16 +1147,16 @@ h2 {
   .visit-grid, .contact-grid { grid-template-columns: 1fr 1fr; }
   .form-grid { grid-template-columns: 1fr 1fr; }
   .field-span { grid-column: 1 / -1; }
-  .anton-grid { grid-template-columns: 1fr; }
-  .anton-grid .panel {
+  .intro-grid { grid-template-columns: 1fr; }
+  .intro-grid .panel {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
     column-gap: 2.25rem;
     align-items: center;
     padding: 1.85rem 1.9rem 1.95rem;
   }
-  .anton-grid .panel h2 { padding-top: 0.12rem; }
-  .anton-copy .fine:first-child { margin-top: 0.15rem; }
+  .intro-grid .panel h2 { padding-top: 0.12rem; }
+  .intro-copy .fine:first-child { margin-top: 0.15rem; }
   .footer-inner {
     grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
     gap: 1rem;
