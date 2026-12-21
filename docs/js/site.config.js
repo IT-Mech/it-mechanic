@@ -85,16 +85,16 @@ window.SITE = {
 
   reasons: [
     {
-      title: "Proud to support small business",
-      text: "Small business is who we work with, right across New Zealand. The IT Mechanic is locally owned and headquartered in Christchurch."
+      title: "Speak to a real person",
+      text: "No call queues, ticket handoffs, or explaining your setup twice. You deal directly with the same person who supports your team and fixes the issue."
     },
     {
-      title: "Speak to Anton",
-      text: "Call and describe what you need. We will work out the best way to support it."
+      title: "Built for small business",
+      text: "Enterprise-grade Microsoft 365 and security, sized and priced for small and mid-sized Kiwi teams across New Zealand."
     },
     {
-      title: "Computer consultancy",
-      text: "IT Mech is a registered New Zealand company. Its recorded activity is computer consultancy."
+      title: "Practical advice, no hard sell",
+      text: "Tell us what's slowing your team down or keeping you up at night, and you'll get a clear plan and honest pricing — not a sales pitch."
     }
   ]
 };

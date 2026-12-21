@@ -380,7 +380,7 @@
       if (heading) heading.textContent = "Thanks for the details";
       if (copy) {
         copy.textContent = "";
-        copy.appendChild(document.createTextNode("Online submissions are not connected yet. Please call Anton on "));
+        copy.appendChild(document.createTextNode("Online submissions are not connected yet. Please call "));
         var link = document.createElement("a");
         link.href = "tel:" + (site.phoneTel || "+64211529543");
         link.setAttribute("data-contact", "phone");
