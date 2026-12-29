@@ -221,53 +221,6 @@ html.motion-on .site-header.is-scrolled::after {
   gap: 1.5rem;
 }
 
-.hero-glow {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hero-glow-orb {
-  position: absolute;
-  border-radius: 50%;
-}
-
-.hero-glow-orb-a {
-  width: 140%;
-  height: 78%;
-  left: -22%;
-  top: -36%;
-  background: radial-gradient(circle, rgba(224, 195, 106, 0.42) 0%, rgba(224, 195, 106, 0.14) 36%, rgba(224, 195, 106, 0) 68%);
-}
-
-.hero-glow-orb-b {
-  width: 95%;
-  height: 72%;
-  right: -28%;
-  bottom: -34%;
-  background: radial-gradient(circle, rgba(198, 162, 75, 0.3) 0%, rgba(224, 195, 106, 0.08) 42%, rgba(224, 195, 106, 0) 70%);
-}
-
-html.motion-on .hero-glow-orb-a {
-  animation: glow-drift 16s ease-in-out infinite;
-}
-
-html.motion-on .hero-glow-orb-b {
-  animation: glow-drift-b 21s ease-in-out infinite;
-}
-
-@keyframes glow-drift {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(5%, 4%, 0); }
-}
-
-@keyframes glow-drift-b {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(-4.5%, 3.5%, 0); }
-}
-
 html.motion-on .hero-logo {
   animation: logo-float 5.6s ease-in-out infinite;
 }
@@ -279,16 +232,6 @@ html.motion-on .hero-logo {
 
 .mask-reveal:focus-within { overflow: visible; }
 
-/* The live dot and its pulse ring paint outside the eyebrow box.
-   Pad the mask so overflow:hidden cannot clip them, then cancel the
-   padding with margin so the eyebrow stays aligned with the heading.
-   Leave the bottom edge tight: the slide-up reveal still clips there,
-   and the eyebrow's own margin already leaves room under the pulse. */
-.mask-reveal:has(> .eyebrow) {
-  padding: 0.9rem 0.4rem 0 0.9rem;
-  margin: -0.9rem -0.4rem 0 -0.9rem;
-}
-
 .eyebrow {
   margin: 0 0 0.8rem;
   color: var(--gold);
@@ -296,37 +239,6 @@ html.motion-on .hero-logo {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-size: 0.78rem;
-}
-
-.hero .eyebrow,
-.page-hero .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.hero .eyebrow::before,
-.page-hero .eyebrow::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  flex: none;
-  border-radius: 50%;
-  background: #3cba6e;
-  box-shadow:
-    0 0 0 1.5px rgba(224, 195, 106, 0.95),
-    0 0 0 0.28rem rgba(61, 190, 110, 0.2);
-}
-
-html.motion-on .hero .eyebrow::before,
-html.motion-on .page-hero .eyebrow::before {
-  animation: live-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes live-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  46% { transform: scale(1.38); opacity: 0.7; }
-  72% { transform: scale(1); opacity: 1; }
 }
 
 h1 {
@@ -499,7 +411,7 @@ h2 {
   text-wrap: balance;
 }
 
-@property --line {
+@property --rule-scale {
   syntax: "<number>";
   inherits: true;
   initial-value: 1;
@@ -515,7 +427,7 @@ h2 {
   border-radius: 999px;
   background: linear-gradient(90deg, var(--gold) 0%, rgba(224, 195, 106, 0.08) 100%);
   box-shadow: 0 0 12px rgba(224, 195, 106, 0.35);
-  transform: scaleX(var(--line, 1));
+  transform: scaleX(var(--rule-scale, 1));
   transform-origin: left center;
 }
 
@@ -524,28 +436,26 @@ h2 {
   color: var(--ink-soft);
 }
 
-.cards, .reasons {
+.service-list,
+.reasons {
   display: grid;
-  gap: 0.9rem;
+  gap: 0;
+  border-top: 1px solid var(--line);
 }
 
-.card {
-  background: var(--paper-2);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  padding: 1.15rem 1.15rem 1.25rem;
+.service-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 0.85rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
 }
 
-.card-num {
-  margin: 0;
-  color: var(--gold);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  font-size: 0.82rem;
-}
-
+.service-row h3,
 .card h3 {
-  margin: 0.35rem 0 0.4rem;
+  margin: 0 0 0.4rem;
   font-family: var(--display);
   font-size: 1.35rem;
   font-weight: 500;
@@ -553,7 +463,48 @@ h2 {
   text-transform: uppercase;
 }
 
-.card p:last-child { margin: 0; color: var(--ink-soft); }
+.service-row h3 {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.service-row p {
+  grid-column: 1;
+}
+
+.service-go {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--gold);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.service-row p,
+.card p:last-child {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.card {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 1.15rem 0;
+}
+
+.split-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.split-list .section-head {
+  margin-bottom: 0;
+}
 
 .consult-band {
   padding: 1.15rem 0 1.4rem;
@@ -588,7 +539,7 @@ h2 {
   border-radius: 999px;
   background: linear-gradient(90deg, var(--gold) 0%, rgba(224, 195, 106, 0.08) 100%);
   box-shadow: 0 0 12px rgba(224, 195, 106, 0.35);
-  transform: scaleX(var(--line, 1));
+  transform: scaleX(var(--rule-scale, 1));
   transform-origin: left center;
 }
 
@@ -657,11 +608,6 @@ h2 {
 .band {
   background: #100e0c;
   color: var(--ink);
-}
-
-.band .card {
-  background: transparent;
-  border-color: var(--line);
 }
 
 .band .card p:last-child,
@@ -814,6 +760,10 @@ h2 {
   --sy: 0px;
 }
 
+.service-row.card-link {
+  display: grid;
+}
+
 .card-link:hover { border-color: var(--gold); }
 
 .card-link::before {
@@ -858,11 +808,18 @@ h2 {
   color: var(--ink-soft);
 }
 
-.card-more {
-  display: inline-block;
-  margin-top: 0.7rem;
-  color: var(--gold);
-  font-weight: 700;
+.service-row.card-link::after {
+  border-radius: 0;
+}
+
+.service-row:hover h3,
+.service-row:focus-visible h3 {
+  color: #f0d48a;
+}
+
+.service-row:hover .service-go,
+.service-row:focus-visible .service-go {
+  translate: 0.2rem 0;
 }
 
 .page-hero {
@@ -945,7 +902,7 @@ h2 {
   border-radius: 999px;
   background: linear-gradient(90deg, var(--gold) 0%, rgba(224, 195, 106, 0.08) 100%);
   box-shadow: 0 0 12px rgba(224, 195, 106, 0.35);
-  transform: scaleX(var(--line, 1));
+  transform: scaleX(var(--rule-scale, 1));
   transform-origin: left center;
 }
 
@@ -1079,6 +1036,7 @@ h2 {
   overflow: hidden;
 }
 
+#support,
 #covers,
 #why,
 #direct,
@@ -1141,9 +1099,24 @@ h2 {
     gap: 2rem;
   }
   .hero-logo { width: min(300px, 100%); }
-  .cards { grid-template-columns: 1fr 1fr; }
-  .reasons { grid-template-columns: repeat(3, 1fr); }
-  .campaign-reasons { grid-template-columns: 1fr 1fr; }
+  .service-row {
+    grid-template-columns: minmax(12rem, 0.42fr) minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    align-items: baseline;
+  }
+  .service-row h3 { margin: 0; }
+  .service-row p { grid-column: 2; }
+  .service-go {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: baseline;
+    padding-top: 0.15rem;
+  }
+  .split-list {
+    grid-template-columns: minmax(14rem, 0.9fr) minmax(0, 1.15fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
   .visit-grid, .contact-grid { grid-template-columns: 1fr 1fr; }
   .form-grid { grid-template-columns: 1fr 1fr; }
   .field-span { grid-column: 1 / -1; }
@@ -1182,7 +1155,7 @@ html.motion :is(
   .pride,
   .consult-panel,
   .section-head,
-  .cards .card,
+  .service-list .service-row,
   .reasons .card,
   .visit-grid .panel,
   .contact-grid .panel,
@@ -1213,18 +1186,15 @@ html.motion .ticket {
 
 html.motion .pride { scale: 1; }
 
-html.motion :is(.section-head h2, .prose h2, .consult-copy h2) { --line: 0; }
+html.motion :is(.section-head h2, .prose h2, .consult-copy h2) { --rule-scale: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
   .scroll-progress { display: none; }
 
-  .hero-glow-orb,
   .hero-logo,
-  .phone-icon,
-  .hero .eyebrow::before,
-  .page-hero .eyebrow::before {
+  .phone-icon {
     animation: none !important;
   }
 
@@ -1251,7 +1221,7 @@ html.motion :is(.section-head h2, .prose h2, .consult-copy h2) { --line: 0; }
     .pride,
     .consult-panel,
     .section-head,
-    .cards .card,
+    .service-list .service-row,
     .reasons .card,
     .visit-grid .panel,
     .contact-grid .panel,

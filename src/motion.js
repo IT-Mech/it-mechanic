@@ -9,7 +9,7 @@
  * - The hero logo and h1 are never hidden, so they stay paintable for LCP.
  * - If this module fails to run, the head script removes .motion.
  * - Only compositor properties are animated: translate, scale, rotate,
- *   transform, opacity, and (via --line) scaleX on the heading rules.
+ *   transform, opacity, and (via --rule-scale) scaleX on the heading rules.
  *
  * Load it as a deferred module so it runs after /js/main.js, which paints
  * the "Why call us" cards this file reveals.
@@ -29,7 +29,7 @@ var REVEAL = [
   ".pride",
   ".consult-panel",
   ".section-head",
-  ".cards .card",
+  ".service-list .service-row",
   ".reasons .card",
   ".visit-grid .panel",
   ".contact-grid .panel",
@@ -46,7 +46,7 @@ var SCROLL = [
   ".pride",
   ".consult-panel",
   ".section-head",
-  ".cards .card",
+  ".service-list .service-row",
   ".reasons .card",
   ".visit-grid .panel",
   ".contact-grid .panel",
@@ -89,9 +89,9 @@ function showEverything() {
   } catch (err) { /* Older browsers without getAnimations. */ }
   var clear = function () {
     document.querySelectorAll(REVEAL).forEach(clearInlineMotion);
-    document.querySelectorAll(".hero-logo, .hero-glow, .section-head h2, .prose h2, .consult-copy h2, .card-link").forEach(function (el) {
+    document.querySelectorAll(".hero-logo, .section-head h2, .prose h2, .consult-copy h2, .card-link").forEach(function (el) {
       el.style.transform = "";
-      el.style.removeProperty("--line");
+      el.style.removeProperty("--rule-scale");
       el.style.removeProperty("--sx");
       el.style.removeProperty("--sy");
     });
@@ -335,7 +335,7 @@ function bindCardSheen() {
 }
 
 function drawLine(heading) {
-  heading.style.setProperty("--line", "0");
+  heading.style.setProperty("--rule-scale", "0");
   try {
     var anim = heading.animate(
       [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
@@ -348,11 +348,11 @@ function drawLine(heading) {
       }
     );
     anim.onfinish = function () {
-      heading.style.setProperty("--line", "1");
+      heading.style.setProperty("--rule-scale", "1");
       anim.cancel();
     };
   } catch (err) {
-    heading.style.setProperty("--line", "1");
+    heading.style.setProperty("--rule-scale", "1");
   }
 }
 
@@ -370,7 +370,7 @@ function bindAccentLines() {
           return;
         }
       }
-      heading.style.setProperty("--line", progress.toFixed(4));
+      heading.style.setProperty("--rule-scale", progress.toFixed(4));
     }, {
       target: heading,
       offset: ["start 90%", "start 60%"]
@@ -382,12 +382,10 @@ function bindHeroParallax() {
   var hero = document.querySelector(".hero, .page-hero");
   if (!hero) return;
   var logo = hero.querySelector(".hero-logo");
-  var glow = hero.querySelector(".hero-glow");
+  if (!logo) return;
   scroll(function (progress) {
     if (!alive) return;
-    var glowY = (-68 * progress).toFixed(2);
-    if (glow) glow.style.transform = "translate3d(0, " + glowY + "px, 0)";
-    if (logo) logo.style.transform = "translate3d(0, " + (-44 * progress).toFixed(2) + "px, 0)";
+    logo.style.transform = "translate3d(0, " + (-44 * progress).toFixed(2) + "px, 0)";
   }, {
     target: hero,
     offset: ["start start", "end start"]

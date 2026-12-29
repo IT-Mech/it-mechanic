@@ -94,7 +94,7 @@ window.SITE = {
     },
     {
       title: "Practical advice, no hard sell",
-      text: "Tell us what's slowing your team down or keeping you up at night, and you'll get a clear plan and honest pricing — not a sales pitch."
+      text: "Tell us what's slowing your team down or keeping you up at night, and you'll get a clear plan and honest pricing."
     }
   ]
 };

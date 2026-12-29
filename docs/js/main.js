@@ -74,17 +74,14 @@
   function renderCards(list, items) {
     if (!list || !items) return;
     list.replaceChildren();
-    items.forEach(function (item, index) {
+    items.forEach(function (item) {
       var card = document.createElement("article");
       card.className = "card";
-      var num = document.createElement("p");
-      num.className = "card-num";
-      num.textContent = String(index + 1).padStart(2, "0");
       var title = document.createElement("h3");
       title.textContent = item.title;
       var text = document.createElement("p");
       text.textContent = item.text;
-      card.append(num, title, text);
+      card.append(title, text);
       list.appendChild(card);
     });
   }
